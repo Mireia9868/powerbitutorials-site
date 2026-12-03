@@ -14,6 +14,21 @@
 | 2026-11-22 | `/templates/` 与 `/tools/` 页面级视觉改版（网格 hero、卡片网格、FAQ、final CTA），新增页面级样式 `src/styles/hub-design.css`；**仅这两个页面**，未改 BaseLayout / 全局 token / 全站实验脚本。A/C 两变体使用同一套结构，仅配色随 `data-design-variant` 变化；保留英文文案、Creem `buy-btn` + `data-pack`、GA4 埋点 | 两页视觉/结构变更，会进入参与率与 `purchase_intent` 统计；A/C 两组同步变化，不能把这两页的指标变化归因于变体差异 | `901a4bd` |
 | 2026-11-23 | Bing SEO 批次：7 篇文章改标题 + 首段（`dax-basics`、`power-bi-row-level-security`、`dax-switch-function`、`calculate-function`、`power-query-parameters-dynamic-sources`、`tableau-vs-power-bi` 加结论表、`power-bi-drill-through`）+ `/tools/` meta description；新增文章 `convert-power-query-to-power-bi`。**对照组**（不动）：`power-bi-incremental-refresh`（549 展示 / 位 5.0–5.7）、`power-bi-performance-analyzer`（176 / 5.4–5.9）、`power-bi-dataflows`（157 / 4.3）。验证看 Bing 后台 12 个目标词的 position + CTR，14 天后回收；不看 GA（Bing 点击噪声大） | 标题/首段变更会影响这些页在 GA 的参与率；与 11-22 `/tools/` 视觉改版叠加，`/tools/` 一项无法拆分贡献。A/C 两组同变，不能归因于变体 | `67e0b51` |
 
+### 2026-12-03 GA4 回收实证：A/C 实验从未产出可比数据
+
+GA4 Data API metadata 确认属性 548614588 **未注册任何自定义维度**。`design_variant`
+通过 user property 发送，但 Data API 只能查已注册维度，且注册只对之后生效，无法回溯。
+因此 site_design_ac_202610 自 10-21 上线至今**没有产生过任何 A/C 可比数据**——
+11-22 日志写的「实验从今天起才算真正开始」也不成立。
+
+唯一可回收的是整体实验事件：`experiment_exposure` 894 用户 / 1,354 次，
+`design_tutorial_click` 35 用户，以及按周全站参与率（W45 26.1% → W48 38.0% → W49 42.9%）。
+期间叠加 11-22 埋点修复、11-23 SEO 批次、11-24 商业化改版，参与率变化不能归因于变体。
+
+**建议**：关停 A/C 实验（冻结为单一变体）消除归因噪声；若要重建，先注册
+`design_variant` 用户级 + 事件级自定义维度，确认数据进入后再重新分流。
+详见 `docs/experiment-recovery-20261203.md`。
+
 ### 2026-12-03 实验提前结束（用户决定）
 
 原定 12-07 回收，用户于 12-03 决定提前结束，按 Bing 12/02 关键词快照做当前判定。

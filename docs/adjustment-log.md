@@ -52,3 +52,24 @@
 - [ ] dax studio 连接对话框截图（正文目前只有文字描述，标记 TRACKED）
 - [ ] 部署后 7 天回收 Bing 关键词报告，对比本批 10 个词的 CTR（目标 ≥2%）
 - [ ] 跑 `scripts/indexnow.py` 推送本次改动的页面，加速 Bing 重新抓取
+
+---
+
+## 2026-12-03 · GA4 数据回收（待凭据）
+
+回收脚本已就绪：`scripts/recover_experiments.py`（新建，尚未提交前批次）。
+依赖已装入隔离环境 `~/.workbuddy/binaries/python/envs/default`（google-analytics-data + google-auth，验证 OK）。
+
+回收内容：
+1. A/C 视觉实验分组指标（customUser:design_variant × sessions/users/engagementRate/keyEvents）
+2. 转化链路真相（checkout_click vs purchase vs form_submit 用户数与事件数）
+3. 11-23 SEO 批次窗口渠道构成（sessionDefaultChannelGroup）
+4. 组 A 5 个目标页面在 SEO 窗口的浏览/用户/参与率
+
+**阻塞**：本地无服务账号 JSON、无 gcloud、市场无 GA4 connector、Downloads 无 GA4 导出。
+用户已选择提供 GA4 服务账号 JSON。凭据就位后运行：
+
+    GA4_SA_JSON=<路径> GA4_PROPERTY=548614588 \
+      ~/.workbuddy/binaries/python/envs/default/bin/python scripts/recover_experiments.py
+
+输出：`docs/experiment-recovery-YYYYMMDD.md`
