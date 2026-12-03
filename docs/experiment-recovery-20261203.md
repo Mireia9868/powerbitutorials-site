@@ -83,16 +83,15 @@ GA4 的规则是：自定义维度注册后只对之后的数据生效，无法�
 - 若要重建：先在 GA4 注册 `design_variant` 自定义维度（用户级 + 事件级），确认数据开始进入后再重新分流；
 - 若关停：把全站 A/C 脚本冻结为单一变体，消除后续归因噪声。
 
-### 2. purchase 事件为 0 —— 商业化数据链路断了
+### 2. purchase 事件为 0 —— 真实零成交，不是配置问题
 
 线上 `checkout_click` 1 用户 / 2 次，`purchase_intent`（旧事件）3 用户 / 8 次，**`purchase` 完全为 0**。
-webhook 端点 `https://powerbitutorials.com/api/gumroad-webhook` 返回 200（存在），
-但服务端事件没到 GA4。可能原因（按概率排序）：
-1. Cloudflare Pages 环境变量 `GA4_API_SECRET` / `GA4_MEASUREMENT_ID` 未配置或配错；
-2. Gumroad Settings → Advanced → Ping URL 没填，或 token 不匹配；
-3. 实验窗口内本来就没有真实成交（$9/$19 新商品 11-23 才上线）。
+用户按收款记录确认：窗口内确实没有成交。因此这是**业务结果**，不是 webhook 配置故障——
+不再把排查环境变量列为 P0。
 
-建议：确认前两项配置后，用 Gumroad 的 "Send test ping" 验证（代码里已支持，test ping 不会记收入）。
+真实问题是：**教程页到产品页之间缺少引导**。全站教程页零 Gumroad 链接，
+用户读完教程没有下一步入口，漏斗在「实质滚动 → 探索工具/模板」之前就断了。
+增量方向：在高流量教程页加产品卡，把教程读者导向对应模板。
 
 ### 3. Direct 渠道参与率异常低（6.8%），Organic 58.6%
 
@@ -118,7 +117,7 @@ GA4 这两页的会话数会滞后反映。
 
 ### 待办
 - [ ] GA4 注册 `design_variant` 自定义维度（用户级 + 事件级），或关停 A/C 实验
-- [ ] 确认 Cloudflare Pages 三个环境变量：`GA4_MEASUREMENT_ID` / `GA4_API_SECRET` / `GUMROAD_WEBHOOK_TOKEN`
-- [ ] Gumroad "Send test ping" 验证 webhook → GA4 purchase
+- [x] ~~排查 webhook 环境变量~~ — 用户按收款确认零成交，非配置问题（2026-12-03）
+- [ ] 高流量教程页加产品卡，打通「教程 → 模板」转化路径
 - [ ] 拆分 Direct 渠道的 landing page，确认 6.8% 参与率是否机器人流量
 - [ ] 12-10 回收 Bing 关键词报告，对比 12-03 批次 10 个词的 CTR

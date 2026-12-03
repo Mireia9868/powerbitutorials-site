@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import TutorialCard from "../../components/TutorialCard.astro";
-import { CATEGORIES, SITE_URL, ADSENSE_SLOTS } from "../../consts";
+import { CATEGORIES, SITE_URL, ADSENSE_SLOTS, GUMROAD_FINANCE, GUMROAD_TIME_INTELLIGENCE, GUMROAD_DASHBOARD_PACK } from "../../consts";
 import { isValidAdSlot } from "../../lib/ads";
 
 // 侧边栏广告位没配好就不渲染这一列，版面按两栏居中，不留空白沟。
@@ -61,6 +61,52 @@ const updatedStr = tutorial.data.updatedDate?.toLocaleDateString("en-US", {
   day: "numeric",
 });
 const diffClass = tutorial.data.difficulty.toLowerCase();
+
+// 文章 → 最相关的付费包。教程页此前只有一条通用 CTA 指向 /templates/ 聚合页，
+// 读者没有直达购买入口。按主题匹配产品，把「读完教程」接到「对应模板」。
+const slug = tutorial.slug.replace(/^de-/, "");
+const PACK_CTA = {
+  time: {
+    title: "Skip the date table setup",
+    text: "The $9 Time Intelligence Starter Pack ships a fiscal-year date table and 12 commented measures — YTD, QoQ, YoY and the traps that return plausible wrong numbers.",
+    label: "Get the $9 pack",
+    href: GUMROAD_TIME_INTELLIGENCE,
+  },
+  finance: {
+    title: "Need a P&L model that survives a slicer?",
+    text: "The $19 Finance Starter Pack ships the PBIX, model spec and 46 audited measures — star schema, budget vs actual and a page-by-page build guide.",
+    label: "Get the $19 finance pack",
+    href: GUMROAD_FINANCE,
+  },
+  dashboard: {
+    title: "Building reports for a client?",
+    text: "The $19 Dashboard Pack ships 10 finished report pages on one sales model — a layout and field map you can adapt instead of starting from a blank canvas.",
+    label: "See the $19 dashboard pack",
+    href: GUMROAD_DASHBOARD_PACK,
+  },
+};
+const timeSlugs = new Set([
+  "power-bi-date-table", "dax-time-intelligence-ytd-qtd-mtd", "time-intelligence",
+  "rolling-averages-moving-sums-dax", "sameperiodlastyear-comparison-patterns",
+  "previousmonth-vs-dateadd", "calculation-groups-power-bi", "power-bi-incremental-refresh",
+  // 高展示入口页：DAX 入门是时间智能包的天然前置读者
+  "dax-basics", "dax-switch-function", "calculate-function",
+]);
+const financeSlugs = new Set([
+  "power-bi-finance-dashboard", "measure-vs-calculated-column", "calculate-function",
+  "filter-context-row-context-explained", "power-bi-conflicting-metrics",
+]);
+const dashboardSlugs = new Set([
+  "power-bi-drill-through", "power-bi-dashboard-design-principles",
+  "power-bi-sales-dashboard-tutorial", "power-bi-tooltips-page-reports",
+  "power-bi-bookmarks", "bookmarks-navigation-power-bi", "power-bi-matrix-visual",
+  "kpi-conditional-formatting", "conditional-formatting-power-bi",
+  "conditional-formatting-charts-power-bi",
+]);
+const packCta = timeSlugs.has(slug) ? PACK_CTA.time
+  : financeSlugs.has(slug) ? PACK_CTA.finance
+  : dashboardSlugs.has(slug) ? PACK_CTA.dashboard
+  : null;
 
 const tutorialUrl = new URL(`/tutorials/${tutorial.slug}`, Astro.site).href;
 
@@ -267,18 +313,30 @@ const breadcrumbJsonLd = {
           )}
         </nav>
 
-        <!-- Paid packs CTA — visible at the end of every article -->
-        <aside class="pack-cta">
-          <h2>Working on a real model?</h2>
-          <p>
-            The packs ship the model and the measures behind these articles:
-            a <strong>$9</strong> time-intelligence pack (date table + 12 measures)
-            and a <strong>$39</strong> finance pack (PBIX + PBIT + report pages).
-          </p>
-          <p>
-            <a class="pack-cta-btn" href="/templates/">See the packs →</a>
-          </p>
-        </aside>
+        <!-- Paid pack CTA — topic-matched, direct to checkout.
+             buy-btn keeps GA4 checkout_click attribution (see BaseLayout). -->
+        {packCta && packCta.href ? (
+          <aside class="pack-cta">
+            <h2>{packCta.title}</h2>
+            <p>{packCta.text}</p>
+            <p>
+              <a class="pack-cta-btn buy-btn" data-pack={slug} href={packCta.href} rel="noopener">
+                {packCta.label} →
+              </a>
+            </p>
+            <p class="pack-cta-alt"><a href="/templates/">Compare all packs →</a></p>
+          </aside>
+        ) : (
+          <aside class="pack-cta">
+            <h2>Working on a real model?</h2>
+            <p>
+              The packs ship the model and the measures behind these articles:
+              a <strong>$9</strong> time-intelligence pack, a <strong>$19</strong> finance pack
+              and a <strong>$19</strong> dashboard pack (10 report pages).
+            </p>
+            <p><a class="pack-cta-btn" href="/templates/">See the packs →</a></p>
+          </aside>
+        )}
       </div>
 
       <!-- Right: Ad sidebar -->
@@ -524,6 +582,8 @@ const breadcrumbJsonLd = {
     text-decoration: none;
   }
   .pack-cta-btn:hover { opacity: 0.9; }
+  .pack-cta-alt { margin-top: 12px !important; font-size: 0.85rem; }
+  .pack-cta-alt a { color: var(--c-text-muted); text-decoration: underline; }
 
   .related-section {
     padding: 56px 0 80px;

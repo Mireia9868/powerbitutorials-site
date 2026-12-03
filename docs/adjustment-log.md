@@ -73,3 +73,42 @@
       ~/.workbuddy/binaries/python/envs/default/bin/python scripts/recover_experiments.py
 
 输出：`docs/experiment-recovery-YYYYMMDD.md`
+
+---
+
+## 2026-12-03 · 增量任务：教程页 → 模板转化路径
+
+背景：GA4 回收确认 `purchase` 为 0，用户按收款记录确认窗口内真实零成交——
+不是 webhook 配置问题。真实断点：教程页到产品页之间缺少直达购买入口。
+
+### 改动明细
+
+| 文件 | 改动 | 依据 |
+|---|---|---|
+| `src/pages/tutorials/[slug].astro` | 新增按文章主题匹配的付费包 CTA：时间智能（9 篇）、财务（5 篇）、仪表板（12 篇），共 30 篇教程页拿到直达 Gumroad 链接；CTA 带 `buy-btn` + `data-pack` 保留 GA4 `checkout_click` 归因 | 原 CTA 只指向 `/templates/` 聚合页且文案写 `$39 finance pack`（实际已 $19）；教程页零购买链接 |
+| 同上 | 通用兜底 CTA 价格更新为 $9 / $19 / $19 | 价格过时 |
+| `docs/experiment-recovery-20261203.md` | 修正 purchase 结论：真实零成交，非配置问题；移除 webhook 环境变量 P0 待办 | 用户确认收款记录 |
+
+### 主题映射
+
+- **时间智能包（$9）**：date-table、dax-time-intelligence、time-intelligence、rolling-averages、
+  sameperiodlastyear、previousmonth-vs-dateadd、calculation-groups、incremental-refresh、
+  dax-basics、dax-switch-function、calculate-function
+- **财务包（$19）**：finance-dashboard、measure-vs-calculated-column、calculate-function、
+  filter-context、conflicting-metrics
+- **仪表板包（$19）**：drill-through、dashboard-design、sales-dashboard、tooltips、bookmarks、
+  matrix-visual、kpi-conditional-formatting、conditional-formatting 系列
+
+### 验证
+
+- `npm run check:seo`：PASS
+- `npm run build`：118 页成功
+- 构建产物：30 篇教程页含 `mireia36.gumroad.com` 直达链接；`dax-basics` CTA 为
+  "Skip the date table setup" + `class="pack-cta-btn buy-btn" data-pack="dax-basics"`
+- IndexNow：推送 5 条关键 URL（analysis-patterns、templates、dax-studio、dax-basics、RLS），HTTP 200
+
+### 待跟进
+
+- [ ] 部署后按周看 GA4 `checkout_click` 是否从 1 用户上升；目标 ≥10
+- [ ] 若 checkout_click 上升但 purchase 仍为 0，再回头查 webhook（此时才有数据支撑）
+- [ ] 12-10 回收 Bing 关键词报告验证 12-03 标题改动 CTR
