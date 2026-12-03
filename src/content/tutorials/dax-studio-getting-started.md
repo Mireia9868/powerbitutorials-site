@@ -1,6 +1,6 @@
 ---
-title: "DAX Studio: Connect to Power BI, Trace & Tune Queries"
-description: "A hands-on DAX Studio tutorial: download it, connect to an open PBIX, run EVALUATE queries, read query plans and Server Timings, and find the slow measures."
+title: "What Is DAX Studio? Free Download and Power BI Connection"
+description: "What is DAX Studio? A free tool for querying Power BI models. Download it, connect to an open PBIX, run EVALUATE, read query plans and find slow measures."
 pubDate: 2026-09-23
 category: "dax"
 difficulty: "Intermediate"
@@ -10,7 +10,7 @@ featured: false
 draft: false
 ---
 
-DAX Studio is a free, open-source client for the tabular model behind Power BI. It lets you write DAX queries against a live model, capture the **query plan**, and see how much time the Storage Engine and the Formula Engine each spent. This guide gets you connected, runs a first query, and then walks through the workflow I use when a report visual is slow: copy the query out of Power BI, measure it, read the plan, and rewrite the measure.
+DAX Studio is a free, open-source tool for querying the tabular model behind Power BI. It is not a paid add-on and there is no trial limit: download it, point it at an open .pbix, and write DAX against the live model. It captures the **query plan** and shows how much time the Storage Engine and the Formula Engine each spent. This guide gets you connected, runs a first query, and walks through the workflow I use when a visual is slow: copy the query out of Power BI, measure it, read the plan, and rewrite the measure.
 
 ## What DAX Studio is for
 
@@ -26,7 +26,7 @@ That makes it the natural second step after [Performance Analyzer](/tutorials/po
 2. Open Power BI Desktop with the .pbix you want to investigate. The model must be loaded in memory; a file that is merely open on disk is not enough.
 3. In DAX Studio, click **Connect** and choose **Power BI / SSDT Model**. DAX Studio enumerates the local Analysis Services instances started by Power BI Desktop, so your open report appears by name. Select it and click Connect.
 
-<!-- TODO: add screenshot: Figure 1: dax studio getting started illustration -->
+<!-- TRACKED: screenshot pending — DAX Studio connect dialog. See docs/adjustment-log.md 2026-12-03. -->
 
 The connection reads the live model in memory — no export, no copy of the data, no publishing. The metadata tree on the left lists the tables, columns, measures and hierarchies exactly as the model exposes them.
 

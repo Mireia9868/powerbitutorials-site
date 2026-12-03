@@ -20,6 +20,7 @@ export async function GET({ site }) {
     ...(GUMROAD_DASHBOARD_PACK
       ? [{ loc: "/templates/dashboard-pack/", priority: "0.9", changefreq: "monthly" }]
       : []),
+    { loc: "/templates/analysis-patterns/", priority: "0.9", changefreq: "monthly" },
     { loc: "/tools/", priority: "0.8", changefreq: "monthly" },
     { loc: "/tools/embed/", priority: "0.4", changefreq: "yearly" },
     { loc: "/tools/license-calculator/", priority: "0.7", changefreq: "monthly" },

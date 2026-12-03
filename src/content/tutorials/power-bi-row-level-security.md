@@ -1,6 +1,6 @@
 ---
-title: "Power BI Row Level Security (RLS): Setup & Guidelines"
-description: "Set up row level security in Power BI: static and dynamic RLS, USERPRINCIPALNAME, role deployment, and the guidelines that keep your roles maintainable."
+title: "Row Level Security in Power BI: Setup and RLS Rules"
+description: "Set up row level security (RLS) in Power BI: static and dynamic roles, USERPRINCIPALNAME, deployment, and the rules that keep multi-user models maintainable."
 pubDate: 2026-07-23
 category: "data-modeling"
 difficulty: "Intermediate"

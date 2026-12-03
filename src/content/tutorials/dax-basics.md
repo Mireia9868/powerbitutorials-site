@@ -1,6 +1,6 @@
 ---
-title: "What Is DAX in Power BI? Definition + 5 Formulas"
-description: "What DAX is in Power BI, with the five formulas you will use on day one, a worked measure, and the difference between a measure and a calculated column."
+title: "DAX in Power BI: What It Is and 5 Formulas to Start"
+description: "What is DAX in Power BI? The formula language behind measures, with five formulas you will use on day one, a worked example, and measure vs calculated column."
 pubDate: 2026-06-15
 updatedDate: 2026-07-20
 category: "dax"

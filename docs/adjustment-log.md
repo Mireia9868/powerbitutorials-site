@@ -1,0 +1,54 @@
+# Adjustment log
+
+按日期记录每次站点调整、涉及文件与验证结果。用于跟进改动和回溯归因。
+与 `docs/experiment-log.md` 分工：本文件记录「改了什么文件」，实验日志记录「改动对 GA4 归因的影响」。
+
+格式：`日期 · 范围 · 文件 · 改动 · 验证`
+
+---
+
+## 2026-12-03 · Bing CTR 优化批次 1
+
+背景：Bing 关键词报告（12/02 导出）显示 1,703 词 / 16,429 展示 / 819 点击 / CTR 4.99%；
+15 个前 10 名但 CTR<1% 的词合计 7,777 展示仅 23 点击。`dax studio` 单词 3,205 展示（占全站 19.5%）CTR 0.16%。
+本批次处理元数据与 sitemap 层面的 CTR 障碍，不改视觉结构。
+
+### 决策记录：11-23 SEO 实验提前结束
+
+用户于 2026-12-03 决定提前结束 11-23 的 Bing SEO 实验（原定 12-07 回收），
+按 12/02 关键词快照做当前判定，并对实验组页面继续调整。
+判定依据与结论见 `docs/experiment-log.md`。
+
+### 改动明细
+
+| 文件 | 改动 | 依据 |
+|---|---|---|
+| `src/pages/sitemap.xml.js` | 新增 `/templates/analysis-patterns/` 到静态页列表 | 同批上线的 dashboard-pack 已进 sitemap，analysis-patterns 遗漏，线上 sitemap 出现 0 次 |
+| `src/pages/pricing.astro` | description 182 → 145 字符 | Bing SEO 摘要 + `npm run check:seo` 报 description 越界 |
+| `src/pages/templates/dashboard-pack.astro` | description 172 → 157 字符 | 同上 |
+| `src/pages/templates/index.astro` | description 171 → 144 字符 | 同上 |
+| `src/pages/tools/conditional-format-generator.astro` | description 194 → 155 字符 | 同上 |
+| `src/pages/tools/dax-functions.astro` | description 174 → 156 字符 | 同上 |
+| `src/pages/tools/embed.astro` | description 164 → 153 字符 | 同上 |
+| `src/content/tutorials/dax-studio-getting-started.md` | title 改为 "What Is DAX Studio? Free Download and Power BI Connection"（57 字符）；description 改为直接回答「是什么/免费/下载」（154 字符）；首段前 100 词重写为回答型；TODO 截图注释改为 TRACKED 待办标记 | 该词 3,205 展示 / 5 点击 / 排名 7.8；原标题面向进阶意图，与泛词搜索意图错配 |
+| `src/content/tutorials/dax-basics.md` | title 改为 "DAX in Power BI: What It Is and 5 Formulas to Start"（51）；description 改为问答型（158） | 4 个高展示词（dax in power bi 749 / dax power bi 619 / what is dax 566 / power bi dax 541）合计 2,475 展示均指向此页 |
+| `src/content/tutorials/power-bi-row-level-security.md` | title 改为 "Row Level Security in Power BI: Setup and RLS Rules"（51）；description 改为问答型（157） | `row level security power bi` 488 展示 / 1 点击 / CTR 0.20% |
+
+### 未改动（有意为之）
+
+组 A 其余 10 个词对应的页面（`convert-power-query-to-power-bi`、`what-is-power-bi`、
+`conditional-formatting-power-bi`、`power-bi-service-vs-desktop`、`sumx-vs-sum-iterators`、
+`dax-switch-function`、`data-modeling-star-schema` 等）标题已与对应关键词对齐，
+且 11-23 批次刚调整过，本轮不动以避免重复扰动。下轮看 CTR 数据再决定。
+
+### 验证
+
+- `npm run check:seo`：PASS（title ≤60，description 120–160，无重复 H1）
+- `npm run build`：118 页构建成功
+- 构建产物 `dist/sitemap.xml`：`analysis-patterns` 出现 1 次，URL 正确
+
+### 待跟进
+
+- [ ] dax studio 连接对话框截图（正文目前只有文字描述，标记 TRACKED）
+- [ ] 部署后 7 天回收 Bing 关键词报告，对比本批 10 个词的 CTR（目标 ≥2%）
+- [ ] 跑 `scripts/indexnow.py` 推送本次改动的页面，加速 Bing 重新抓取

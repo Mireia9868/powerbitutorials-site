@@ -14,6 +14,23 @@
 | 2026-11-22 | `/templates/` 与 `/tools/` 页面级视觉改版（网格 hero、卡片网格、FAQ、final CTA），新增页面级样式 `src/styles/hub-design.css`；**仅这两个页面**，未改 BaseLayout / 全局 token / 全站实验脚本。A/C 两变体使用同一套结构，仅配色随 `data-design-variant` 变化；保留英文文案、Creem `buy-btn` + `data-pack`、GA4 埋点 | 两页视觉/结构变更，会进入参与率与 `purchase_intent` 统计；A/C 两组同步变化，不能把这两页的指标变化归因于变体差异 | `901a4bd` |
 | 2026-11-23 | Bing SEO 批次：7 篇文章改标题 + 首段（`dax-basics`、`power-bi-row-level-security`、`dax-switch-function`、`calculate-function`、`power-query-parameters-dynamic-sources`、`tableau-vs-power-bi` 加结论表、`power-bi-drill-through`）+ `/tools/` meta description；新增文章 `convert-power-query-to-power-bi`。**对照组**（不动）：`power-bi-incremental-refresh`（549 展示 / 位 5.0–5.7）、`power-bi-performance-analyzer`（176 / 5.4–5.9）、`power-bi-dataflows`（157 / 4.3）。验证看 Bing 后台 12 个目标词的 position + CTR，14 天后回收；不看 GA（Bing 点击噪声大） | 标题/首段变更会影响这些页在 GA 的参与率；与 11-22 `/tools/` 视觉改版叠加，`/tools/` 一项无法拆分贡献。A/C 两组同变，不能归因于变体 | `67e0b51` |
 
+### 2026-12-03 实验提前结束（用户决定）
+
+原定 12-07 回收，用户于 12-03 决定提前结束，按 Bing 12/02 关键词快照做当前判定。
+判定口径：11-23 批次的目标词在 12/02 快照中的排名与 CTR。
+
+| 目标词 | 12/02 展示 | CTR | 排名 | 判定 |
+|---|---|---|---|---|
+| row level security power bi | 488 | 0.20% | 5.0 | 排名进前 5，CTR 未改善 → 12-03 改标题/描述 |
+| dax switch | 249 | 1.20% | 4.6 | 排名前 5，CTR 低 → 本轮未改（避免重复扰动） |
+| power bi drill through to another page | 168 | 7.14% | 3.9 | 排名进前 4、CTR 健康 → 有效 |
+| power bi incremental refresh（对照组） | 246 | 4.47% | 4.7 | 对照组 CTR 高于实验组多数词 → 标题改动未显示优势 |
+
+**结论**：11-23 批次的标题改动使目标词普遍进入前 5，但 CTR 提升不明显；
+对照组（未改标题）CTR 反而高于部分实验组。因此 12-03 批次继续做元数据优化，
+并改用「标题前 40 字符含目标词 + 问答型描述」的写法，7 天后按同样口径复测。
+详细改动见 `docs/adjustment-log.md`。
+
 ### 基线（2026-10-23 → 2026-11-22，GA4 属性 548614588）
 
 | 指标 | 数值 |
@@ -44,6 +61,7 @@ first_visit 2 · outbound_click 1 · purchase_intent 1
 ## 待办
 
 - [ ] GA4 后台注册自定义维度：`design_variant`（用户级 + 事件级各一个；注册只对之后的数据生效）
-- [ ] 把 `purchase_intent` 标为 key event（否则转化口径仍为空）
+- [x] `purchase_intent` 已于 11-25 拆为 `checkout_click`（不标 key event，不带 value）
+      + Gumroad webhook 服务端 `purchase` 事件（提交 `8356704`）。待验证：线上真实购买能否在 GA4 看到 purchase 及正确 value
 - [ ] 评估 GA4 的 consent 架构：目前 page_view 与事件都无 gate，需决定是否切 Consent Mode v2
 - [ ] 过滤 `(not set)` 落地页的可疑流量（爬虫）
