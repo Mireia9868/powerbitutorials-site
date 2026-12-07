@@ -71,7 +71,9 @@ def aggregate(rows, weeks=4):
         a = agg.setdefault(q, {"imp": 0, "clk": 0, "pos_sum": 0.0, "n": 0})
         a["imp"] += int(r.get("Impressions") or 0)
         a["clk"] += int(r.get("Clicks") or 0)
-        pos = float(r.get("AvgImpressionPosition") or 0) / 10.0
+        # REST GetQueryStats 返回真实排名值（旧 SOAP 文档里的 ×10 定点数已不适用）。
+        # 用 -1 表示无排名，跳过。
+        pos = float(r.get("AvgImpressionPosition") or 0)
         if pos > 0:
             a["pos_sum"] += pos
             a["n"] += 1
@@ -135,10 +137,14 @@ def main():
     queue = load_queue()
     taken = {p[0] for p in posts} | {item["slug"] for item in queue}
 
+    # 选题机会分两类：
+    # 1) GAP：有排名但站内无对应页 → 新建专页
+    # 2) 高展示低点击：即使有相关文章，也值得做意图更精准的专页/深度变体
+    #    （dax studio 这类词 CTR 0.15%，说明现有页没接住搜索意图）
     gaps = [x for x in agg if x["impressions"] >= 20 and 2 <= x["position"] <= 10
             and not covered(x["keyword"], posts)]
     low_ctr = [x for x in agg if x["impressions"] >= 25 and x["position"] <= 10
-               and x["ctr"] < 0.03 and not covered(x["keyword"], posts)]
+               and x["ctr"] < 0.02 and x not in gaps]
 
     today = datetime.date.today().isoformat()
     snap = [f"# Bing 关键词快照 · {today}", "",
@@ -182,7 +188,11 @@ def main():
                     "date": today, "source": "Bing Webmaster API GetQueryStats",
                     "keyword": x["keyword"], "impressions": x["impressions"],
                     "clicks": x["clicks"], "position": round(x["position"], 1),
-                    "verdict": "go", "angle": "GAP 词" if x in gaps else "高展示低点击深度变体",
+                    "verdict": "go",
+                    "angle": "GAP 词：新建专页" if x in gaps
+                             else f"高展示低点击：现有页 CTR {x['ctr']:.2%}，需做意图更精准的专页或深度变体",
+                    # 防止自动化在已有相似文章时写出重复内容
+                    "differentiation": "if a similar article exists, use a distinct angle; do not duplicate",
                 },
             })
             added += 1

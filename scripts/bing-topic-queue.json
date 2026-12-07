@@ -238,5 +238,179 @@
       "verdict": "go",
       "angle": "高展示 155，service 主题需独立入口"
     }
+  },
+  {
+    "slug": "power-bi-license",
+    "title": "Power bi license",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-07 · power bi license · imp=29 · pos=7.5",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power bi license",
+      "impressions": 29,
+      "clicks": 0,
+      "position": 7.5,
+      "verdict": "go",
+      "angle": "GAP 词"
+    }
+  },
+  {
+    "slug": "power-bi-tutorials",
+    "title": "Power bi tutorials",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-07 · power bi tutorials · imp=22 · pos=5.0",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power bi tutorials",
+      "impressions": 22,
+      "clicks": 3,
+      "position": 5.0,
+      "verdict": "go",
+      "angle": "GAP 词"
+    }
+  },
+  {
+    "slug": "dax-studio",
+    "title": "Dax studio",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-07 · dax studio · imp=2689 · pos=7.8",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "dax studio",
+      "impressions": 2689,
+      "clicks": 4,
+      "position": 7.8,
+      "verdict": "go",
+      "angle": "搜索意图是\"What is / free download\"，现有文章标题偏进阶连接与调优，做一篇专攻入门问答的独立页面，内链到现有进阶文",
+      "differentiation": "must not duplicate the existing article on this topic; new angle required"
+    }
+  },
+  {
+    "slug": "dax-in-power-bi",
+    "title": "Dax in power bi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-07 · dax in power bi · imp=385 · pos=7.8",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "dax in power bi",
+      "impressions": 385,
+      "clicks": 1,
+      "position": 7.8,
+      "verdict": "go",
+      "angle": "泛词意图\"DAX 是什么\"，做概念+五大函数入口页，与 dax-basics 的\"5 formulas\"角度区分",
+      "differentiation": "must not duplicate the existing article on this topic; new angle required"
+    }
+  },
+  {
+    "slug": "power-bi-tutorial",
+    "title": "Power bi tutorial",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-07 · power bi tutorial · imp=363 · pos=7.8",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power bi tutorial",
+      "impressions": 363,
+      "clicks": 6,
+      "position": 7.8,
+      "verdict": "go",
+      "angle": "入口型总览页：从数据到报表的完整工作流，作为 tutorial 枢纽，不是单功能教程",
+      "differentiation": "must not duplicate the existing article on this topic; new angle required"
+    }
+  },
+  {
+    "slug": "what-is-dax",
+    "title": "What is dax",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-07 · what is dax · imp=361 · pos=5.0",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "what is dax",
+      "impressions": 361,
+      "clicks": 1,
+      "position": 5.0,
+      "verdict": "go",
+      "angle": "纯概念问答页：一句话定义 + 与 measure/column/query 的关系图，避免与 dax-basics 公式清单重复",
+      "differentiation": "must not duplicate the existing article on this topic; new angle required"
+    }
+  },
+  {
+    "slug": "row-level-security-power-bi",
+    "title": "Row level security power bi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-07 · row level security power bi · imp=284 · pos=4.5",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "row level security power bi",
+      "impressions": 284,
+      "clicks": 0,
+      "position": 4.5,
+      "verdict": "go",
+      "angle": "RLS 检查清单角度：静态 vs 动态选择决策树，与现有 setup 指南区分",
+      "differentiation": "must not duplicate the existing article on this topic; new angle required"
+    }
+  },
+  {
+    "slug": "dax-power-bi",
+    "title": "Dax power bi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-07 · dax power bi · imp=253 · pos=7.2",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "dax power bi",
+      "impressions": 253,
+      "clicks": 0,
+      "position": 7.2,
+      "verdict": "go",
+      "angle": "DAX 与 Power BI 的关系定位页，侧重\"什么时候需要写 DAX\"的决策场景",
+      "differentiation": "must not duplicate the existing article on this topic; new angle required"
+    }
   }
 ]
