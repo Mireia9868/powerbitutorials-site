@@ -16,6 +16,7 @@ pnpm-debug.log*
 .env.production
 .env.local
 .env.*.local
+bing-webmaster-api-key.txt
 
 # macOS
 .DS_Store
