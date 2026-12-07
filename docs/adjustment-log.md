@@ -146,3 +146,33 @@
 - `npm run check:seo`：PASS
 - `npm run build`：118 页
 - 逐篇核对构建产物：34 篇映射正确；dax-switch / incremental-refresh 直达链接数为 0（正确走兜底）
+
+---
+
+## 2026-12-07 · 建立 Bing 关键词驱动的每周发布自动化
+
+### 配置
+
+- 新 automation：`PowerBI Tutorials — Bing关键词每周3篇（周二至周四 09:00）`
+- rrule：`FREQ=WEEKLY;BYDAY=TU,WE,TH;BYHOUR=9;BYMINUTE=0`
+- 首次运行：2026-12-08 09:00（本机 +8），每周二/三/四各 1 篇 = 3 篇/周
+- 旧 automation（`每3天2篇`，validUntil 9/30 已过期）已 PAUSED，避免冲突
+
+### 选题来源
+
+- 新建 `scripts/bing-topic-queue.json`：12 个选题，来自 Bing Webmaster 关键词报告 12/02
+- 筛选口径：GAP 词（站内有展示排名 2-10 但无专页）+ 高展示低 CTR 词的深度变体
+- 每条含 research.source / keyword / impressions / position，可追溯
+- 队列耗尽时：自动从 Downloads 最新 KeywordReport CSV 按同口径补 4 条；无新报告则停止并记日志，不硬凑
+
+### 发布流程（自动化内）
+
+1. 取队列第一个未发布 slug → WebSearch 核实技术现状 → 写 2000-2400 词英文教程
+2. `npm run check:seo` + `npm run build` 全通过才提交
+3. git push origin main（SSH remote）→ 等 120s → curl 验证 HTTP 200
+4. `scripts/indexnow.py --url` 推送 Bing → adjustment-log 记一行
+
+### 验证
+
+- 队列 12 条，够 4 周（每周 3 篇）
+- nextRunAt 时间戳换算 = 2026-12-08 09:00 本机时间，正确

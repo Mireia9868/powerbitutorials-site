@@ -1,0 +1,242 @@
+[
+  {
+    "slug": "power-bi-drill-through-to-another-page",
+    "title": "Power BI Drill Through to Another Page: Cross-Report Setup",
+    "category": "visualization",
+    "difficulty": "Beginner",
+    "tags": [
+      "drill",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · drill through cross report · imp=168 · pos=3.9",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "drill through cross report",
+      "impressions": 168,
+      "position": 3.9,
+      "verdict": "go",
+      "angle": "GAP 词：rank 3.9 有展示但无专页"
+    }
+  },
+  {
+    "slug": "dax-query-basics",
+    "title": "DAX Query Basics in Power BI: EVALUATE, SUMMARIZE and WHERE",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "dax",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · dax query evaluate · imp=39 · pos=7.1",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "dax query evaluate",
+      "impressions": 39,
+      "position": 7.1,
+      "verdict": "go",
+      "angle": "GAP 词：DAX Studio 文章的前置查询语法"
+    }
+  },
+  {
+    "slug": "power-bi-license-explained",
+    "title": "Power BI Licence Explained: Pro, PPU and Fabric Costs",
+    "category": "service",
+    "difficulty": "Beginner",
+    "tags": [
+      "power",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · power bi license · imp=29 · pos=7.1",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "power bi license",
+      "impressions": 29,
+      "position": 7.1,
+      "verdict": "go",
+      "angle": "GAP 词：licensing-explained 的短词变体"
+    }
+  },
+  {
+    "slug": "excel-file-changes-not-refreshing",
+    "title": "Excel File Changed but Power BI Did Not Refresh: Fix",
+    "category": "power-query",
+    "difficulty": "Beginner",
+    "tags": [
+      "refresh",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · refresh excel changes · imp=82 · pos=5.0",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "refresh excel changes",
+      "impressions": 82,
+      "position": 5.0,
+      "verdict": "go",
+      "angle": "GAP 词：排障类高意图"
+    }
+  },
+  {
+    "slug": "what-is-dax-complete-guide",
+    "title": "What Is DAX in Power BI? Formula Language Explained",
+    "category": "dax",
+    "difficulty": "Beginner",
+    "tags": [
+      "what",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · what is dax · imp=566 · pos=6.4",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "what is dax",
+      "impressions": 566,
+      "position": 6.4,
+      "verdict": "go",
+      "angle": "高展示低 CTR，dax-basics 已改标题但短词仍缺专页"
+    }
+  },
+  {
+    "slug": "dax-in-power-bi-vs-measures",
+    "title": "DAX in Power BI: Where Measures, Columns and Queries Fit",
+    "category": "dax",
+    "difficulty": "Beginner",
+    "tags": [
+      "dax",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · dax in power bi · imp=749 · pos=7.8",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "dax in power bi",
+      "impressions": 749,
+      "position": 7.8,
+      "verdict": "go",
+      "angle": "高展示 749，需覆盖 'DAX 是什么' 意图"
+    }
+  },
+  {
+    "slug": "power-bi-tutorial-complete-guide",
+    "title": "Power BI Tutorial: From Data to Report in One Workflow",
+    "category": "visualization",
+    "difficulty": "Beginner",
+    "tags": [
+      "power",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · power bi tutorial · imp=552 · pos=7.8",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "power bi tutorial",
+      "impressions": 552,
+      "position": 7.8,
+      "verdict": "go",
+      "angle": "泛词高展示，做入口型总览页"
+    }
+  },
+  {
+    "slug": "row-level-security-guidelines",
+    "title": "Power BI RLS Guidelines: Rules That Keep Roles Maintainable",
+    "category": "data-modeling",
+    "difficulty": "Advanced",
+    "tags": [
+      "row",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · row level security guidelines · imp=93 · pos=3.4",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "row level security guidelines",
+      "impressions": 93,
+      "position": 3.4,
+      "verdict": "go",
+      "angle": "长尾变体，rank 3.4 最易推进"
+    }
+  },
+  {
+    "slug": "power-bi-data-source-parameters",
+    "title": "Power BI Data Source Parameters: Switch Servers Without Editing M",
+    "category": "power-query",
+    "difficulty": "Intermediate",
+    "tags": [
+      "power",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · power bi data source parameter · imp=78 · pos=5.1",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "power bi data source parameter",
+      "impressions": 78,
+      "position": 5.1,
+      "verdict": "go",
+      "angle": "长尾变体，现有页标题用的是 'data source parameters'"
+    }
+  },
+  {
+    "slug": "vertipaq-analyzer-guide",
+    "title": "VertiPaq Analyzer: Read Tables, Columns and Dictionary Size",
+    "category": "data-modeling",
+    "difficulty": "Advanced",
+    "tags": [
+      "vertipaq",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · vertipaq analyzer · imp=67 · pos=7.2",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "vertipaq analyzer",
+      "impressions": 67,
+      "position": 7.2,
+      "verdict": "go",
+      "angle": "长尾词，现有页标题是 'VertiPaq Optimizer'"
+    }
+  },
+  {
+    "slug": "power-bi-dashboard-design-checklist",
+    "title": "Power BI Dashboard Design Checklist: 12 Rules Before You Publish",
+    "category": "visualization",
+    "difficulty": "Beginner",
+    "tags": [
+      "power",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · power bi dashboard design · imp=67 · pos=8.0",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "power bi dashboard design",
+      "impressions": 67,
+      "position": 8.0,
+      "verdict": "go",
+      "angle": "长尾变体，rank 8.0 有空间"
+    }
+  },
+  {
+    "slug": "power-bi-service-explained",
+    "title": "Power BI Service Explained: Where Published Reports Live",
+    "category": "service",
+    "difficulty": "Beginner",
+    "tags": [
+      "power",
+      "bing-keyword"
+    ],
+    "signal": "Bing 12/02 · power bi service · imp=155 · pos=7.9",
+    "research": {
+      "date": "2026-12-07",
+      "source": "Bing Webmaster KeywordReport 12/2/2026",
+      "keyword": "power bi service",
+      "impressions": 155,
+      "position": 7.9,
+      "verdict": "go",
+      "angle": "高展示 155，service 主题需独立入口"
+    }
+  }
+]
