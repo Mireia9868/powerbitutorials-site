@@ -85,24 +85,37 @@ const PACK_CTA = {
     href: GUMROAD_DASHBOARD_PACK,
   },
 };
+// 映射原则：这篇的读者，最可能立刻需要哪个包里的东西。
+// 只配强相关；弱相关宁可走兜底 CTA，也不硬塞产品（避免"标题党式推荐"）。
 const timeSlugs = new Set([
+  // 日期表与时间函数：包里就是 DateTable.pq + 12 个时间智能 measure
   "power-bi-date-table", "dax-time-intelligence-ytd-qtd-mtd", "time-intelligence",
   "rolling-averages-moving-sums-dax", "sameperiodlastyear-comparison-patterns",
-  "previousmonth-vs-dateadd", "calculation-groups-power-bi", "power-bi-incremental-refresh",
-  // 高展示入口页：DAX 入门是时间智能包的天然前置读者
-  "dax-basics", "dax-switch-function", "calculate-function",
+  "previousmonth-vs-dateadd", "power-bi-mom-yoy-dax-template",
+  // 时间粒度切换与筛选上下文：直接对应包里的 fiscal-year 支持
+  "calculation-groups-power-bi", "role-playing-dimensions", "calculate-function",
+  // DAX 入门页：时间智能是入门后最常见的下一步，且该页有 2,475 次 Bing 展示
+  "dax-basics",
 ]);
 const financeSlugs = new Set([
-  "power-bi-finance-dashboard", "measure-vs-calculated-column", "calculate-function",
-  "filter-context-row-context-explained", "power-bi-conflicting-metrics",
+  // P&L 与财务模型：包里就是 star schema + 46 measures + budget vs actual
+  "power-bi-finance-dashboard", "measure-vs-calculated-column",
+  "filter-context-row-context-explained", "data-modeling-star-schema",
+  "power-bi-percentage-of-total", "sumx-vs-sum-iterators",
+  "power-bi-conflicting-metrics", "snowflake-schema-power-bi",
 ]);
 const dashboardSlugs = new Set([
+  // 报表设计与交互：包里就是 10 个成品页 + 字段映射 + 1280×720 版式
   "power-bi-drill-through", "power-bi-dashboard-design-principles",
   "power-bi-sales-dashboard-tutorial", "power-bi-tooltips-page-reports",
   "power-bi-bookmarks", "bookmarks-navigation-power-bi", "power-bi-matrix-visual",
   "kpi-conditional-formatting", "conditional-formatting-power-bi",
-  "conditional-formatting-charts-power-bi",
+  "conditional-formatting-charts-power-bi", "conditional-formatting-based-on-measure",
+  "power-bi-field-parameters", "power-bi-slicers-best-practices",
+  "power-bi-visual-types-guide", "copy-conditional-formatting",
 ]);
+// 弱相关页（dax-switch、incremental-refresh、dax-basics 等）故意不配主题 CTA，
+// 走下方通用兜底，避免产品与内容对不上。
 const packCta = timeSlugs.has(slug) ? PACK_CTA.time
   : financeSlugs.has(slug) ? PACK_CTA.finance
   : dashboardSlugs.has(slug) ? PACK_CTA.dashboard

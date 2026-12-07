@@ -112,3 +112,37 @@
 - [ ] 部署后按周看 GA4 `checkout_click` 是否从 1 用户上升；目标 ≥10
 - [ ] 若 checkout_click 上升但 purchase 仍为 0，再回头查 webhook（此时才有数据支撑）
 - [ ] 12-10 回收 Bing 关键词报告验证 12-03 标题改动 CTR
+
+---
+
+## 2026-12-07 · 推送积压提交 + CTA 映射收紧
+
+### 部署
+
+推送 3 个积压提交到 origin/main（`8356704..55b1496`）：
+- `9c76b77` SEO CTR 修复 + 调整日志
+- `116ee85` GA4 回收脚本与结论
+- `55b1496` 教程页主题 CTA 初版
+
+推送前实测线上仍是旧版（dax-basics 显示 "$39/See the packs"、sitemap 无 analysis-patterns）；
+推送后触发 Cloudflare Pages 自动部署。
+
+### CTA 映射收紧（本次新增）
+
+初版 30 篇中有牵强匹配，按「读者读完最可能需要哪个包里的东西」重做：
+
+| 调整 | 文章 | 理由 |
+|---|---|---|
+| 移除 | `dax-switch-function`、`power-bi-incremental-refresh` | SWITCH 不专属时间智能；增量刷新与日期表脚本弱相关 → 走通用兜底 |
+| 去重 | `calculate-function` 原同时在 time/finance 两个集合（只有 time 生效） | 保留 time（CALCULATE 是时间智能前置） |
+| 新增 time | `power-bi-mom-yoy-dax-template`、`role-playing-dimensions`、`dax-basics` | 直接对应包里的 YTD/YoY 与 fiscal-year date table |
+| 新增 finance | `data-modeling-star-schema`、`snowflake-schema-power-bi`、`power-bi-percentage-of-total`、`sumx-vs-sum-iterators` | 财务包核心就是 star schema + 46 measures |
+| 新增 dashboard | `field-parameters`、`slicers-best-practices`、`visual-types-guide`、`copy-conditional-formatting`、`conditional-formatting-based-on-measure` | 仪表板包是 10 个成品页 + 字段映射 |
+
+最终：34 篇英文教程页有主题 CTA（时间智能 11 / 财务 8 / 仪表板 15）；弱相关页走通用兜底 CTA。
+
+### 验证
+
+- `npm run check:seo`：PASS
+- `npm run build`：118 页
+- 逐篇核对构建产物：34 篇映射正确；dax-switch / incremental-refresh 直达链接数为 0（正确走兜底）
