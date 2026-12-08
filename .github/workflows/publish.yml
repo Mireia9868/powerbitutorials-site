@@ -1,13 +1,11 @@
-name: Publish Power BI Tutorials (Daily)
+name: Publish Power BI Tutorials (Bing keyword, 3x/week)
 # 云端定时生成 + 发布，不依赖本机设备 / WorkBuddy 是否运行。
 # LLM：DeepSeek（deepseek-chat 生成 / deepseek-reasoner 审稿，构成"另一个 AI"复核）
-# 时区：GitHub Actions 为 UTC。08:00 PDT = 15:00 UTC。
+# 选题：Bing Webmaster API GetQueryStats → scripts/bing-topic-queue.json
+# 时区：GitHub Actions 为 UTC。"0 1 * * 2,3,4" = 周二/三/四 09:00 北京时间（UTC+8）。
 on:
-  # 整改期暂停自动发布：注释掉每日 cron，保留 workflow_dispatch 手动触发。
-  # 原因：AdSense 判 low value content，站点已 88 篇且同主题重复，每日新增 2 篇会稀释合并整改。
-  # 整改完成、Request review 通过后再恢复此处 cron。
-  # schedule:
-  #   - cron: "0 15 * * *"
+  schedule:
+    - cron: "0 1 * * 2,3,4"
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,18 +33,27 @@ jobs:
           HAS_SA: ${{ secrets.GSC_SA_JSON != '' }}
           HAS_PID: ${{ secrets.GA4_PROPERTY_ID != '' }}
           HAS_SMTP: ${{ secrets.SMTP_PASS != '' }}
+          HAS_BING: ${{ secrets.BING_WEBMASTER_API_KEY != '' }}
         run: |
-          echo "DEEPSEEK_API_KEY   present : $HAS_DK"
-          echo "GSC_SA_JSON        present : $HAS_SA"
-          echo "GA4_PROPERTY_ID    present : $HAS_PID"
-          echo "SMTP_PASS          present : $HAS_SMTP"
+          echo "DEEPSEEK_API_KEY       present : $HAS_DK"
+          echo "GSC_SA_JSON            present : $HAS_SA"
+          echo "GA4_PROPERTY_ID        present : $HAS_PID"
+          echo "SMTP_PASS              present : $HAS_SMTP"
+          echo "BING_WEBMASTER_API_KEY present : $HAS_BING"
       - name: Deploy health check (生成前先确认线上还在涨)
         # 仓库里有、但 sitemap 里没有的文章 = 已入库未上线。
         # 部署正常时这个数每天都归零；持续累积说明 Cloudflare Pages 部署断了，
         # 此时再生成只会让仓库无限堆积、线上篇数纹丝不动 —— 到阈值就停下并告警。
         # 阈值 6 ≈ 三天产量，留足 Cloudflare 部署延迟的余量。
         run: python scripts/check_deploy_health.py --fail 6
-      - name: Generate + review drafts
+      - name: Pull Bing keywords (refresh topic queue)
+        # Bing Webmaster API GetQueryStats：拉最近 4 周关键词，补选题队列。
+        # API 失败不阻断：脚本报错时用仓库里已有的队列继续，避免断更。
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        run: |
+          python scripts/bing_keywords.py --refresh || echo "::warning::Bing API 拉取失败，使用现有队列继续"
+      - name: Generate + review draft (Bing keyword topic)
         env:
           LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'deepseek' }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -54,24 +61,33 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL || 'deepseek-chat' }}
           REVIEW_MODEL: ${{ secrets.REVIEW_MODEL || 'deepseek-reasoner' }}
+          TOPIC_QUEUE: bing-topic-queue.json
+          MAX_PER_DAY: "1"
           AUTO_PUBLISH: "false"
         run: python scripts/generate_article.py
       - name: Validate drafts (拦掉会让 Astro 构建失败的稿件)
         # 失败 = 不提交、保留已生成文件供人工查看，并触发出告警邮件（Notify 步骤为 always）
         run: python scripts/validate_content.py --changed
+      - name: Full build + SEO check (确认 Astro 构建与元数据都过)
+        # validate_content 只查 frontmatter schema；这里再跑真实构建和 SEO 检查，
+        # 任何一项失败都不提交，避免整站停更或 SERP 摘要被截断。
+        run: |
+          npm ci
+          npm run check:seo
+          npm run build
       - name: Commit & push new articles
         run: |
           git config user.email "bot@powerbitutorials.com"
           git config user.name "Content Bot"
-          git add src/content/tutorials/ .article-reviews/
+          git add src/content/tutorials/ .article-reviews/ scripts/bing-topic-queue.json docs/bing-keyword-snapshot-*.md
           # 零产出必须显式告警：原来只打印 "nothing to commit"，
           # 生成失败与「真的没有新题」看起来一模一样，绿勾掩盖了故障。
           if git diff --cached --quiet; then
             echo "::warning::本次运行没有产出任何新文章 —— 请回看 Generate 步骤日志："
-            echo "::warning::  · 若打印 no new topics → 选题队列已耗尽，需补充 topic_queue.json"
+            echo "::warning::  · 若打印 no new topics → Bing 选题队列已耗尽，检查 API 与 bing-topic-queue.json"
             echo "::warning::  · 若打印 FAILED <slug> → LLM 调用/审稿失败，检查 DEEPSEEK_API_KEY 与额度"
           else
-            git commit -m "auto: publish tutorials $(date +%F)"
+            git commit -m "auto: publish Bing-keyword tutorial $(date +%F)"
             git push
           fi
       - name: Notify (email primary)

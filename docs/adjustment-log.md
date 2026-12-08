@@ -194,3 +194,29 @@
 （workspace 边界、权限、app 受众、back 导航、worked example），不重复。
 
 验证：check:seo PASS；build 119 页成功。
+
+---
+
+## 2026-12-09 · 写作迁至 GitHub Actions
+
+背景：本机 automation 在 12/08 写作阶段被系统取消（499 Request cancelled），
+改为云端 GitHub Actions 承载，避免本机任务超时/中断。
+
+### 改动
+
+| 文件 | 改动 |
+|---|---|
+| `scripts/generate_article.py` | 队列源改为 `bing-topic-queue.json`（可用 TOPIC_QUEUE 覆盖）；每批 1 篇（MAX_PER_DAY）；把 Bing 关键词、展示量、排名、差异化角度注入生成 prompt，要求首两句回答搜索意图 |
+| `.github/workflows/publish.yml` | 启用 cron `0 1 * * 2,3,4`（= 北京 09:00 周二/三/四）；加 Bing API 拉词步骤（失败不阻断）；generate 传 TOPIC_QUEUE/MAX_PER_DAY；加 npm ci + check:seo + build 全验证；提交时纳入队列与快照 |
+
+### 待用户操作
+
+在 GitHub 仓库 Settings → Secrets and variables → Actions 添加 Secret：
+`BING_WEBMASTER_API_KEY` = Bing Webmaster API Key（与本地 bing-webmaster-api-key.txt 同值）。
+
+本机 automation `automation-1796657169549` 已 PAUSED，避免双写。
+
+### 验证
+
+- Python py_compile OK
+- workflow YAML 解析 OK，cron = 0 1 * * 2,3,4，步骤链完整

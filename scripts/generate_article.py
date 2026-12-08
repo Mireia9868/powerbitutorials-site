@@ -22,8 +22,11 @@ import os, sys, json, re, subprocess, datetime, pathlib
 REPO = pathlib.Path(__file__).resolve().parent.parent
 CONTENT_DIR = REPO / "src" / "content" / "tutorials"
 REVIEW_DIR = REPO / ".article-reviews"
-QUEUE = REPO / "scripts" / "topic_queue.json"
-MAX_PER_DAY = 2
+# 默认走 Bing 关键词队列；设 TOPIC_QUEUE=topic_queue.json 可切回旧 GSC 队列。
+QUEUE_NAME = os.environ.get("TOPIC_QUEUE", "bing-topic-queue.json")
+QUEUE = REPO / "scripts" / QUEUE_NAME
+# 每周二/三/四各跑一次，每批 1 篇 = 3 篇/周。
+MAX_PER_DAY = int(os.environ.get("MAX_PER_DAY", "1"))
 PILEUP_LIMIT = 20
 
 def log(s): print(f"[gen] {s}", flush=True)
@@ -130,6 +133,23 @@ HARD RULES:
 - Technical accuracy: DAX/Power Query code must be correct; state nuances precisely (e.g. EARLIER requires a nested row context, not just calculated columns).
 - DO NOT invent internal links to slugs not in the provided list."""
 
+def bing_context(topic):
+    """把 Bing 关键词的搜索意图和差异化要求注入生成 prompt。"""
+    r = topic.get("research") or {}
+    if r.get("source") != "Bing Webmaster API GetQueryStats" and "Bing" not in topic.get("signal", ""):
+        return ""
+    kw = r.get("keyword", topic.get("signal", ""))
+    lines = [
+        f"TARGET BING QUERY: {kw}",
+        f"Bing data: {r.get('impressions', 'n/a')} impressions, position {r.get('position', 'n/a')}",
+        f"ANGLE: {r.get('angle', topic.get('signal', ''))}",
+    ]
+    if r.get("differentiation"):
+        lines.append(f"DIFFERENTIATION: {r['differentiation']}")
+    lines.append("Answer this query's intent in the FIRST TWO SENTENCES of the opening paragraph.")
+    return "\n".join(lines) + "\n"
+
+
 def build_user(topic, related):
     rel_md = "\n".join(f"- /tutorials/{s}/" for s in related)
     return f"""TOPIC: {topic['title']}
@@ -137,7 +157,7 @@ SLUG (filename, no prefix): {topic['slug']}
 CATEGORY (one of: dax / power-query / data-modeling / visualization / time-intelligence / service): {topic['category']}
 DIFFICULTY (Beginner/Intermediate/Advanced): {topic['difficulty']}
 SIGNAL (why this topic): {topic.get('signal','')}
-
+{bing_context(topic)}
 EXISTING REAL SLOGS you may link in "Related Reading" (pick >=6 that fit):
 {rel_md if rel_md else '(none provided — skip internal links or only link if you are 100% sure)'}
 
