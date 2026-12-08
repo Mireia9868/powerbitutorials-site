@@ -412,5 +412,181 @@
       "angle": "DAX 与 Power BI 的关系定位页，侧重\"什么时候需要写 DAX\"的决策场景",
       "differentiation": "must not duplicate the existing article on this topic; new angle required"
     }
+  },
+  {
+    "slug": "incremental-refresh-power-bi",
+    "title": "Incremental refresh power bi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-08 · incremental refresh power bi · imp=242 · pos=4.2",
+    "research": {
+      "date": "2026-12-08",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "incremental refresh power bi",
+      "impressions": 242,
+      "clicks": 3,
+      "position": 4.2,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 1.24%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "power-bi-dax",
+    "title": "Power bi dax",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-08 · power bi dax · imp=180 · pos=7.2",
+    "research": {
+      "date": "2026-12-08",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power bi dax",
+      "impressions": 180,
+      "clicks": 1,
+      "position": 7.2,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.56%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "power-bi-service",
+    "title": "Power bi service",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-08 · power bi service · imp=172 · pos=8.0",
+    "research": {
+      "date": "2026-12-08",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power bi service",
+      "impressions": 172,
+      "clicks": 0,
+      "position": 8.0,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "power-bi-dashboard-design",
+    "title": "Power bi dashboard design",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-08 · power bi dashboard design · imp=104 · pos=7.7",
+    "research": {
+      "date": "2026-12-08",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power bi dashboard design",
+      "impressions": 104,
+      "clicks": 1,
+      "position": 7.7,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.96%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "what-is-dax-in-power-bi",
+    "title": "What is dax in power bi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-08 · what is dax in power bi · imp=81 · pos=4.2",
+    "research": {
+      "date": "2026-12-08",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "what is dax in power bi",
+      "impressions": 81,
+      "clicks": 0,
+      "position": 4.2,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "vertipaq-analyzer",
+    "title": "Vertipaq analyzer",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-08 · vertipaq analyzer · imp=59 · pos=6.2",
+    "research": {
+      "date": "2026-12-08",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "vertipaq analyzer",
+      "impressions": 59,
+      "clicks": 1,
+      "position": 6.2,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 1.69%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "power-bi-vs-tableau",
+    "title": "Power bi vs tableau",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-08 · power bi vs tableau · imp=58 · pos=6.0",
+    "research": {
+      "date": "2026-12-08",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power bi vs tableau",
+      "impressions": 58,
+      "clicks": 0,
+      "position": 6.0,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "power-query-power-bi",
+    "title": "Power query power bi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-08 · power query power bi · imp=57 · pos=7.0",
+    "research": {
+      "date": "2026-12-08",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power query power bi",
+      "impressions": 57,
+      "clicks": 0,
+      "position": 7.0,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
   }
 ]
