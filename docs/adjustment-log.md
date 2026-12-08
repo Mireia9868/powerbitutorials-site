@@ -176,3 +176,21 @@
 
 - 队列 12 条，够 4 周（每周 3 篇）
 - nextRunAt 时间戳换算 = 2026-12-08 09:00 本机时间，正确
+
+---
+
+## 2026-12-09 · 补发 12/08 自动化未完成的文章
+
+背景：12/08 09:00 自动化触发，Bing API 拉取成功（代理问题 agent 自行修复，新增 8 条选题，队列 20→28），
+但写作阶段被系统取消（`499 Request cancelled`，运行约 12 分钟后中断），无文章产出。
+
+补发内容：
+| 文件 | 内容 |
+|---|---|
+| `src/content/tutorials/power-bi-drill-through-to-another-page.md` | 2364 词，对应 Bing GAP 词 `power bi drill through to another page`（展示 168、排名 2.0） |
+| `scripts/bing-topic-queue.json` | 移除已发布条目，队列 28→27 |
+
+差异化处理：现有 `power-bi-drill-through` 是单报表 setup 指南；本篇专攻跨报表钻取
+（workspace 边界、权限、app 受众、back 导航、worked example），不重复。
+
+验证：check:seo PASS；build 119 页成功。

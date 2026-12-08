@@ -1,25 +1,5 @@
 [
   {
-    "slug": "power-bi-drill-through-to-another-page",
-    "title": "Power BI Drill Through to Another Page: Cross-Report Setup",
-    "category": "visualization",
-    "difficulty": "Beginner",
-    "tags": [
-      "drill",
-      "bing-keyword"
-    ],
-    "signal": "Bing 12/02 · drill through cross report · imp=168 · pos=3.9",
-    "research": {
-      "date": "2026-12-07",
-      "source": "Bing Webmaster KeywordReport 12/2/2026",
-      "keyword": "drill through cross report",
-      "impressions": 168,
-      "position": 3.9,
-      "verdict": "go",
-      "angle": "GAP 词：rank 3.9 有展示但无专页"
-    }
-  },
-  {
     "slug": "dax-query-basics",
     "title": "DAX Query Basics in Power BI: EVALUATE, SUMMARIZE and WHERE",
     "category": "dax",
