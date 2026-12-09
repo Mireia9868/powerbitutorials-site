@@ -568,5 +568,93 @@
       "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
       "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
     }
+  },
+  {
+    "slug": "best-way-to-convert-power-query-to-power-bi",
+    "title": "Best way to convert power query to power bi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-09 · best way to convert power query to power bi · imp=43 · pos=6.0",
+    "research": {
+      "date": "2026-12-09",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "best way to convert power query to power bi",
+      "impressions": 43,
+      "clicks": 0,
+      "position": 6.0,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "calculate-dax",
+    "title": "Calculate dax",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-09 · calculate dax · imp=38 · pos=6.0",
+    "research": {
+      "date": "2026-12-09",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "calculate dax",
+      "impressions": 38,
+      "clicks": 0,
+      "position": 6.0,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "direct-query-power-bi",
+    "title": "Direct query power bi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-09 · direct query power bi · imp=30 · pos=6.0",
+    "research": {
+      "date": "2026-12-09",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "direct query power bi",
+      "impressions": 30,
+      "clicks": 0,
+      "position": 6.0,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "dashboard-design-principles",
+    "title": "Dashboard design principles",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-09 · dashboard design principles · imp=27 · pos=8.0",
+    "research": {
+      "date": "2026-12-09",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "dashboard design principles",
+      "impressions": 27,
+      "clicks": 0,
+      "position": 8.0,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
   }
 ]
