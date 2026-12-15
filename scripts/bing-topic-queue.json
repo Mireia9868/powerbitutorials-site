@@ -656,5 +656,93 @@
       "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
       "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
     }
+  },
+  {
+    "slug": "power-bi-license-types",
+    "title": "Power bi license types",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-15 · power bi license types · imp=45 · pos=4.0",
+    "research": {
+      "date": "2026-12-15",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power bi license types",
+      "impressions": 45,
+      "clicks": 1,
+      "position": 4.0,
+      "verdict": "go",
+      "angle": "GAP 词：新建专页",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "drill-through-powerbi",
+    "title": "Drill through powerbi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-15 · drill through powerbi · imp=258 · pos=4.8",
+    "research": {
+      "date": "2026-12-15",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "drill through powerbi",
+      "impressions": 258,
+      "clicks": 4,
+      "position": 4.8,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 1.55%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "dax-switch",
+    "title": "Dax switch",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-15 · dax switch · imp=63 · pos=3.7",
+    "research": {
+      "date": "2026-12-15",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "dax switch",
+      "impressions": 63,
+      "clicks": 1,
+      "position": 3.7,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 1.59%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "power-bi-conditional-formatting",
+    "title": "Power bi conditional formatting",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-15 · power bi conditional formatting · imp=50 · pos=7.0",
+    "research": {
+      "date": "2026-12-15",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power bi conditional formatting",
+      "impressions": 50,
+      "clicks": 0,
+      "position": 7.0,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
   }
 ]
