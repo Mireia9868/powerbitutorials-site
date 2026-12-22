@@ -744,5 +744,115 @@
       "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
       "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
     }
+  },
+  {
+    "slug": "time-in-office-power-bi",
+    "title": "Time in office power bi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-22 · time in office power bi · imp=183 · pos=8.5",
+    "research": {
+      "date": "2026-12-22",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "time in office power bi",
+      "impressions": 183,
+      "clicks": 0,
+      "position": 8.5,
+      "verdict": "go",
+      "angle": "GAP 词：新建专页",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "power-bi-power-query-tutorial",
+    "title": "Power bi power query tutorial",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-22 · power bi power query tutorial · imp=33 · pos=5.0",
+    "research": {
+      "date": "2026-12-22",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "power bi power query tutorial",
+      "impressions": 33,
+      "clicks": 0,
+      "position": 5.0,
+      "verdict": "go",
+      "angle": "GAP 词：新建专页",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "powerbi-drill-through",
+    "title": "Powerbi drill through",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-22 · powerbi drill through · imp=142 · pos=4.8",
+    "research": {
+      "date": "2026-12-22",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "powerbi drill through",
+      "impressions": 142,
+      "clicks": 1,
+      "position": 4.8,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.70%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "dax-studio-power-bi",
+    "title": "Dax studio power bi",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-22 · dax studio power bi · imp=94 · pos=4.0",
+    "research": {
+      "date": "2026-12-22",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "dax studio power bi",
+      "impressions": 94,
+      "clicks": 0,
+      "position": 4.0,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
+  },
+  {
+    "slug": "dax-studio-download",
+    "title": "Dax studio download",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-22 · dax studio download · imp=88 · pos=9.0",
+    "research": {
+      "date": "2026-12-22",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "dax studio download",
+      "impressions": 88,
+      "clicks": 0,
+      "position": 9.0,
+      "verdict": "go",
+      "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
   }
 ]
