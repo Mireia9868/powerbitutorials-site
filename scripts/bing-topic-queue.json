@@ -854,5 +854,27 @@
       "angle": "高展示低点击：现有页 CTR 0.00%，需做意图更精准的专页或深度变体",
       "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
     }
+  },
+  {
+    "slug": "powerbi-switch",
+    "title": "Powerbi switch",
+    "category": "dax",
+    "difficulty": "Intermediate",
+    "tags": [
+      "bing-keyword",
+      "auto"
+    ],
+    "signal": "Bing API 2026-12-24 · powerbi switch · imp=20 · pos=4.3",
+    "research": {
+      "date": "2026-12-24",
+      "source": "Bing Webmaster API GetQueryStats",
+      "keyword": "powerbi switch",
+      "impressions": 20,
+      "clicks": 1,
+      "position": 4.3,
+      "verdict": "go",
+      "angle": "GAP 词：新建专页",
+      "differentiation": "if a similar article exists, use a distinct angle; do not duplicate"
+    }
   }
 ]
