@@ -220,3 +220,38 @@
 
 - Python py_compile OK
 - workflow YAML 解析 OK，cron = 0 1 * * 2,3,4，步骤链完整
+
+---
+
+## 2026-12-25 · 接入 Adsterra Popunder（限频保护体验）
+
+核查：站内此前从未接入 Adsterra（线上/源码/git 历史均 0 次）；仅 AdSense 且广告位全空，广告收入为 0。
+用户提供的代码中，Popunder 与 Social Bar 共用 bauval 段，按用户选择「只上 Popunder，加频率限制」。
+
+### 改动明细
+
+| 文件 | 改动 |
+|---|---|
+| `src/consts.ts` | 新增 `ADSTERRA_POPUNDER_URL`（abscloud 段）；bauval 段/Social Bar 不启用 |
+| `src/layouts/BaseLayout.astro` | 限频注入：同意 cookie（`cookie-consent-v1`）+ 停留≥10s + `sessionStorage` 每会话 1 次 + `navigator.webdriver` 排除爬虫；`data-cfasync=false` + async |
+| `src/pages/privacy.astro` | 新增 Adsterra 披露段与第三方服务列表 |
+| `src/pages/terms.astro` | 广告披露补 Adsterra |
+
+### 依据
+
+GA4 11/27–12/24：跳出率 60.1%、每会话 1.02 页、70% 用户滚动、平均时长 491s。
+Popunder eCPM 最高最快到 ~$10/月，但最伤体验，故加三重限频把打扰压到最低。
+背景调研见工作区 `powerbi-adsterra-placement-strategy.html`。
+
+### 验证
+
+- `npm run check:seo`：PASS
+- `npm run build`：126 页
+- 产物确认：abscloud URL + DELAY_MS=10000 + pbt-popunder-shown 已注入；bauval 出现 0 次
+- 隐私/条款页均含 Adsterra 披露
+
+### 待跟进
+
+- [ ] 上线后用真实浏览器验证脚本加载（curl 带 Referer 返回 403 是 Adsterra 域名校验，命令行无法模拟）
+- [ ] Adsterra 后台确认 abscloud 这个 key 已绑定 powerbitutorials.com 且状态 active
+- [ ] 14 天后回收 GA4 跳出率/参与率 + Adsterra 收入，对比基线（60.1% / 39.9%）

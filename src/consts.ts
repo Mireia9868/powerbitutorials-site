@@ -139,6 +139,13 @@ export const ADSENSE_SLOTS = {
   sidebar: "", // 文章页侧边栏
 };
 
+// Adsterra — Popunder（唯一启用的广告形式，配合频率限制保护体验）
+// 留空则不注入任何 Adsterra 脚本。当前只启用 abscloud 一段；
+// bauval 段与 Social Bar 重复且更侵入，暂不启用。
+// 限频策略见 BaseLayout.astro：同意 cookie + 停留≥10s + 每会话最多 1 次。
+export const ADSTERRA_POPUNDER_URL =
+  "https://abscloud.org/1/913b5301705d8ce8d61dc6d180de277e";
+
 // 邮件订阅 —— 唯一的配置点
 // ---------------------------------------------------------------------------
 // 现状：Buttondown 免费档（100 订阅，无 Automation，Automation 要 +$29/月）。

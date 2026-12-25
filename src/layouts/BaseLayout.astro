@@ -4,7 +4,7 @@ import "../styles/sitewide-experiment.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CookieConsent from "../components/CookieConsent.astro";
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, SITE_LANG, ADSENSE_CLIENT, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION, GA4_MEASUREMENT_ID } from "../consts";
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_URL, SITE_LANG, ADSENSE_CLIENT, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION, GA4_MEASUREMENT_ID, ADSTERRA_POPUNDER_URL } from "../consts";
 
 export interface Props {
   title?: string;
@@ -192,6 +192,46 @@ const websiteJsonLd = isHomepage ? {
       />
     )}
     {ADSENSE_CLIENT && <meta name="google-adsense-account" content={ADSENSE_CLIENT} />}
+
+    <!-- Adsterra Popunder — 限频加载，保护阅读体验：
+         ① 用户已同意 cookie ② 页面停留 ≥10s ③ 每会话最多 1 次 ④ 排除爬虫/预览 -->
+    {ADSTERRA_POPUNDER_URL && (
+      <script is:inline define:vars={{ ADSTERRA_POPUNDER_URL }}>
+        (function () {
+          var KEY = 'cookie-consent-v1';
+          var FLAG = 'pbt-popunder-shown';
+          var DELAY_MS = 10000; // 停留满 10 秒才允许触发
+          var loaded = false;
+          function consentOk() {
+            try { return localStorage.getItem(KEY) === 'accepted'; } catch (e) { return false; }
+          }
+          function sessionOk() {
+            try { return sessionStorage.getItem(FLAG) !== '1'; } catch (e) { return true; }
+          }
+          function markShown() {
+            try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+          }
+          function inject() {
+            if (loaded || !consentOk() || !sessionOk()) return;
+            // 再确认一次不是自动化/爬虫
+            if (navigator.webdriver) return;
+            loaded = true;
+            markShown();
+            var s = document.createElement('script');
+            s.src = ADSTERRA_POPUNDER_URL;
+            s.setAttribute('data-cfasync', 'false');
+            s.async = true;
+            document.head.appendChild(s);
+          }
+          document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(inject, DELAY_MS);
+            document.getElementById('cookie-accept')?.addEventListener('click', function () {
+              setTimeout(inject, DELAY_MS);
+            });
+          });
+        })();
+      </script>
+    )}
 
     <!-- Google Search Console 验证 (仅当配置了 token 时渲染) -->
     {GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
